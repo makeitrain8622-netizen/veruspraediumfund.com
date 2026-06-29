@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verus Praedium Fund — Private Real Estate Investment</title>
+<meta name="description" content="Verus Praedium Fund acquires income-producing real estate below fair market value for a select group of accredited investors. For investors who demand real deals, not just projections." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230A1628'/%3E%3Cpath d='M20 52 L50 28 L80 52' fill='none' stroke='%23C9A84C' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --navy:#0A1628;
+    --navy-2:#0F1E33;
+    --charcoal:#1C2A3A;
+    --gold:#C9A84C;
+    --gold-soft:#D9BE74;
+    --gold-deep:#8B7332;
+    --green:#2D4A3E;
+    --cream:#F5F0E8;
+    --warm-gray:#D4CFC5;
+    --ink:#1C2A3A;
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--cream);
+    background:var(--navy);
+    line-height:1.65;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:.01em;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .gold{color:var(--gold);}
+  .eyebrow{
+    font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:block;
+  }
+  .rule{width:54px;height:2px;background:var(--gold);border:0;margin:0 0 28px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,22,40,0);
+    transition:background .4s ease, box-shadow .4s ease, padding .4s ease;
+    padding:22px 0;
+  }
+  header.nav.scrolled{
+    background:rgba(10,22,40,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 rgba(201,168,76,.18);
+    padding:14px 0;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:13px;}
+  .brand svg{flex:none;}
+  .brand .wordmark{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.06em;color:#fff;line-height:1;}
+  .brand .wordmark small{display:block;font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.36em;color:var(--gold);margin-top:5px;}
+  nav.links{display:flex;align-items:center;gap:38px;}
+  nav.links a{font-size:13.5px;font-weight:400;letter-spacing:.04em;color:rgba(245,240,232,.8);transition:color .25s;}
+  nav.links a:hover{color:var(--gold);}
+  .btn{
+    display:inline-block;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.06em;
+    padding:13px 26px;border-radius:2px;transition:all .25s ease;cursor:pointer;border:1px solid var(--gold);
+  }
+  .btn-gold{background:var(--gold);color:var(--navy);}
+  .btn-gold:hover{background:var(--gold-soft);box-shadow:0 8px 26px rgba(201,168,76,.25);}
+  .btn-ghost{background:transparent;color:var(--gold);}
+  .btn-ghost:hover{background:rgba(201,168,76,.1);}
+  .nav-cta{font-size:12.5px;padding:11px 22px;}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;color:var(--cream);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    background:
+      linear-gradient(180deg, rgba(10,22,40,.86) 0%, rgba(10,22,40,.80) 38%, rgba(10,22,40,.90) 72%, rgba(10,22,40,.99) 100%),
+      linear-gradient(90deg, rgba(10,22,40,.55) 0%, rgba(10,22,40,0) 60%),
+      url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=2000&q=80');
+    background-size:cover;background-position:center;
+  }
+  .hero::after{
+    content:"";position:absolute;top:0;right:0;width:42%;height:7px;
+    background:linear-gradient(90deg, transparent, var(--green) 40%, var(--gold));
+  }
+  .hero-inner{padding:160px 0 90px;max-width:840px;}
+  .hero h1{font-size:clamp(38px,5.6vw,70px);color:#fff;font-weight:600;letter-spacing:.005em;}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero .lede{font-size:clamp(17px,1.6vw,20px);color:rgba(245,240,232,.86);font-weight:300;max-width:620px;margin:30px 0 16px;}
+  .tagline{
+    font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,23px);color:var(--gold-soft);
+    border-left:2px solid var(--gold);padding-left:20px;margin:34px 0 40px;max-width:560px;
+  }
+  .hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+  .accred-note{font-size:12px;letter-spacing:.04em;color:rgba(212,207,197,.7);}
+  .accred-note .dot{color:var(--gold);}
+
+  /* ---------- STAT STRIP ---------- */
+  .stats{border-top:1px solid rgba(201,168,76,.22);background:rgba(10,22,40,.6);}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:42px 28px;border-right:1px solid rgba(201,168,76,.16);}
+  .stat:last-child{border-right:0;}
+  .stat .num{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);color:var(--gold);font-weight:600;line-height:1;}
+  .stat .lab{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,240,232,.7);margin-top:12px;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:108px 0;}
+  .section-head{max-width:720px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(30px,3.8vw,46px);color:#fff;margin-bottom:22px;}
+  .section-head p{font-size:17px;color:rgba(245,240,232,.74);font-weight:300;}
+
+  .light{background:var(--cream);color:var(--ink);}
+  .light .section-head h2{color:var(--navy);}
+  .light .section-head p{color:#4a5562;}
+  .light .eyebrow{color:var(--gold-deep);}
+  .light .rule{background:var(--gold-deep);}
+
+  /* thesis two-col */
+  .thesis-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;}
+  .thesis-copy p{font-size:16.5px;color:#3c4654;margin-bottom:20px;}
+  .thesis-copy p strong{color:var(--navy);font-weight:600;}
+  .thesis-card{
+    background:var(--navy);color:var(--cream);border-radius:4px;padding:46px;
+    box-shadow:0 30px 70px rgba(10,22,40,.22);border:1px solid rgba(201,168,76,.25);position:relative;
+  }
+  .thesis-card h3{font-size:23px;color:#fff;margin-bottom:8px;}
+  .thesis-card .sub{font-size:13px;letter-spacing:.04em;color:var(--gold);margin-bottom:28px;}
+  .tcard-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.18);}
+  .tcard-row:last-child{border-bottom:0;}
+  .tcard-row .k{font-size:14px;color:rgba(245,240,232,.78);font-weight:300;}
+  .tcard-row .v{font-family:var(--serif);font-size:21px;color:var(--gold);font-weight:600;}
+
+  /* strategy cards */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .scard{
+    background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:34px 28px;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .scard:hover{transform:translateY(-6px);border-color:var(--gold);background:rgba(201,168,76,.05);}
+  .scard .ico{width:42px;height:42px;margin-bottom:22px;color:var(--gold);}
+  .scard h3{font-size:19px;color:#fff;margin-bottom:12px;}
+  .scard p{font-size:14px;color:rgba(245,240,232,.7);font-weight:300;}
+
+  /* differentiators */
+  .diff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.18);}
+  .diff{background:var(--navy);padding:40px 42px;}
+  .diff .n{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.05em;}
+  .diff h3{font-size:21px;color:#fff;margin:12px 0 12px;}
+  .diff p{font-size:14.5px;color:rgba(245,240,232,.72);font-weight:300;}
+
+  /* terms table */
+  .terms-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(201,168,76,.28);}
+  .term{padding:30px 34px;border-bottom:1px solid rgba(201,168,76,.16);border-right:1px solid rgba(201,168,76,.16);}
+  .term:nth-child(2n){border-right:0;}
+  .term .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .term .v{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);color:#fff;font-weight:600;line-height:1.2;}
+  .term .note{font-size:12.5px;color:rgba(212,207,197,.65);margin-top:8px;font-weight:300;}
+
+  /* leadership */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;}
+  .member{text-align:left;}
+  .member .photo{
+    width:100%;aspect-ratio:1/1;border-radius:4px;margin-bottom:24px;
+    background:linear-gradient(150deg,var(--navy-2),var(--charcoal));
+    border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:52px;color:var(--gold);position:relative;overflow:hidden;
+  }
+  .member .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--gold);}
+  .member h3{font-size:21px;color:var(--navy);margin-bottom:4px;}
+  .light .member h3{color:var(--navy);}
+  .member .role{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:16px;}
+  .member p{font-size:14px;color:#4a5562;font-weight:300;}
+
+  /* CTA / contact */
+  .cta{background:var(--navy-2);position:relative;}
+  .cta::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+  .cta-left h2{font-size:clamp(30px,3.6vw,44px);color:#fff;margin-bottom:22px;}
+  .cta-left p{font-size:16px;color:rgba(245,240,232,.76);font-weight:300;margin-bottom:30px;max-width:430px;}
+  .cta-contact{font-size:14.5px;color:rgba(245,240,232,.8);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+  .cta-contact .gold{font-weight:400;}
+  form{display:grid;gap:18px;}
+  .field label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .field input,.field select{
+    width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.28);border-radius:2px;
+    padding:14px 16px;color:var(--cream);font-family:var(--sans);font-size:15px;font-weight:300;transition:border-color .25s;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);}
+  .field select option{background:var(--navy);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  form .btn-gold{margin-top:6px;width:100%;text-align:center;padding:15px;}
+  .form-fine{font-size:11.5px;color:rgba(212,207,197,.6);font-weight:300;line-height:1.6;}
+
+  /* footer */
+  footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.2);padding:64px 0 40px;}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:44px;}
+  .foot-brand{max-width:340px;}
+  .foot-brand .tag{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-soft);margin-top:18px;}
+  .foot-links{display:flex;gap:60px;}
+  .foot-col h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-family:var(--sans);font-weight:500;}
+  .foot-col a{display:block;font-size:14px;color:rgba(245,240,232,.7);margin-bottom:12px;transition:color .2s;font-weight:300;}
+  .foot-col a:hover{color:var(--gold);}
+  .disclaimer{border-top:1px solid rgba(201,168,76,.14);padding-top:30px;font-size:11.5px;line-height:1.75;color:rgba(212,207,197,.55);font-weight:300;}
+  .disclaimer p{margin-bottom:12px;}
+  .copyright{margin-top:24px;font-size:12px;color:rgba(212,207,197,.5);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* responsive */
+  @media(max-width:900px){
+    nav.links{display:none;}
+    .menu-toggle{display:block;}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2n){border-right:0;}
+    .stat:nth-child(-n+2){border-bottom:1px solid rgba(201,168,76,.16);}
+    .thesis-grid,.cta-grid{grid-template-columns:1fr;gap:44px;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .diff-grid{grid-template-columns:1fr;}
+    .terms-wrap{grid-template-columns:1fr;}
+    .term{border-right:0;}
+    .team-grid{grid-template-columns:1fr;max-width:420px;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 22px;}
+    .grid-4{grid-template-columns:1fr;}
+    section{padding:74px 0;}
+    .hero-inner{padding:130px 0 70px;}
+    .thesis-card{padding:32px;}
+    .foot-links{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M14 56 L50 26 L86 56" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M68 38 L68 26 L76 26 L76 45" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="20" y1="74" x2="80" y2="74" stroke="#C9A84C" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">VERUS PRAEDIUM<small>FUND</small></span>
+    </a>
+    <nav class="links">
+      <a href="#thesis">Opportunity</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#terms">Terms</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact" class="btn btn-gold nav-cta">Request Access</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('nav.links').style.display='flex'">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="eyebrow reveal">Private Real Estate Investment · Accredited Investors Only</span>
+    <h1 class="reveal">Real assets.<br>Acquired below value.<br><em>Built for the long term.</em></h1>
+    <p class="lede reveal">Verus Praedium Fund acquires income-producing real estate at a disciplined discount to fair market value — then refinances, stabilizes, and holds for durable cash flow and appreciation.</p>
+    <p class="tagline reveal">For investors who demand real deals, not just projections.</p>
+    <div class="hero-cta reveal">
+      <a href="#contact" class="btn btn-gold">Request the Private Placement Memorandum</a>
+      <span class="accred-note"><span class="dot">●</span>&nbsp; Open to accredited investors · $100,000 minimum</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><div class="num">20–35%</div><div class="lab">Target IRR at Exit</div></div>
+    <div class="stat reveal"><div class="num">15%</div><div class="lab">Target Current Return</div></div>
+    <div class="stat reveal"><div class="num">6%</div><div class="lab">Preferred Return</div></div>
+    <div class="stat reveal"><div class="num">$10M</div><div class="lab">Capital Raise</div></div>
+  </div>
+</div>
+
+<!-- ===== THESIS ===== -->
+<section class="light" id="thesis">
+  <div class="wrap">
+    <div class="thesis-grid">
+      <div class="thesis-copy reveal">
+        <span class="eyebrow">The Opportunity</span>
+        <hr class="rule" />
+        <h2 style="font-size:clamp(28px,3.4vw,42px);color:var(--navy);margin-bottom:26px;">We buy right, so the return is built in on day one.</h2>
+        <p>Most funds chase appreciation they can only hope for. <strong>We engineer our margin at acquisition.</strong> Verus Praedium targets residential, multi-family, assisted-living, elder-care, and storage assets that can be purchased below fair market value — properties subject to existing mortgages or owned outright.</p>
+        <p>Each asset is then <strong>refinanced, improved, and stabilized for rental income</strong>, with a defined path to disposition before the fund's term. The discount is the downside protection. The cash flow is the patience. The disposition is the upside.</p>
+        <p>It is a strategy built for investors who have seen enough pro-forma optimism — and want to underwrite to <strong>what is actually under contract.</strong></p>
+      </div>
+      <div class="thesis-card reveal">
+        <h3>Fund Snapshot</h3>
+        <div class="sub">Verus Praedium Fund 1, LLC · Delaware</div>
+        <div class="tcard-row"><span class="k">Target IRR at exit</span><span class="v">20–35%</span></div>
+        <div class="tcard-row"><span class="k">Target current return</span><span class="v">15%</span></div>
+        <div class="tcard-row"><span class="k">Preferred return</span><span class="v">6%</span></div>
+        <div class="tcard-row"><span class="k">Minimum commitment</span><span class="v">$100K</span></div>
+        <div class="tcard-row"><span class="k">Fund term</span><span class="v">5 yrs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRATEGY ===== -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Investment Strategy</span>
+      <hr class="rule" />
+      <h2>A focused mandate across resilient, needs-based real estate.</h2>
+      <p>We concentrate on asset classes defined by steady, non-cyclical demand — where occupancy holds and income is durable through cycles.</p>
+    </div>
+    <div class="grid-4">
+      <div class="scard reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L24 9 L40 22"/><path d="M12 20 V39 H36 V20"/><path d="M20 39 V29 H28 V39"/></svg>
+        <h3>Residential</h3>
+        <p>Single-family and small residential assets acquired below market with stable, long-horizon rental demand.</p>
+      </div>
+      <div class="scard reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="12" height="32"/><rect x="26" y="16" width="12" height="24"/><path d="M14 14h4M14 20h4M14 26h4M30 22h4M30 28h4"/></svg>
+        <h3>Multi-Family</h3>
+        <p>Income-producing apartment communities offering scale, operational efficiency, and diversified tenancy.</p>
+      </div>
+      <div class="scard reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 a8 8 0 0 1 8 8 v4 h-16 v-4 a8 8 0 0 1 8 -8 Z" /><path d="M12 22 h24 v18 h-24 z"/><path d="M24 28 v6 M21 31 h6"/></svg>
+        <h3>Assisted Living &amp; Elder Care</h3>
+        <p>Demographically-backed care housing positioned for sustained occupancy and an aging population.</p>
+      </div>
+      <div class="scard reveal">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24"/><path d="M9 22 h30"/><path d="M18 14 v8 M27 14 v8 M18 30 h3 M27 30 h3"/></svg>
+        <h3>Storage</h3>
+        <p>Self-storage facilities delivering low-overhead, high-retention income with minimal capital intensity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIFFERENTIATORS ===== -->
+<section class="cta" id="why" style="background:var(--navy);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Verus Praedium</span>
+      <hr class="rule" />
+      <h2>Discipline where it is hardest to maintain.</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff reveal"><div class="n">01</div><h3>Margin at acquisition</h3><p>We will not deploy capital unless the asset is purchased below fair market value. The discount is underwritten before a dollar is committed — not modeled into a future exit.</p></div>
+      <div class="diff reveal"><div class="n">02</div><h3>Income, then upside</h3><p>Assets are refinanced and stabilized to produce rental cash flow targeting a 15% current return, with disposition reserved as the second leg of value — not the only one.</p></div>
+      <div class="diff reveal"><div class="n">03</div><h3>A 6% preferred return</h3><p>Investors receive a 6% simple preferred return on unreturned capital before the manager participates in profits — alignment written into the waterfall.</p></div>
+      <div class="diff reveal"><div class="n">04</div><h3>Sponsor alignment &amp; clawback</h3><p>The sponsors co-own the manager and are bound by a full clawback. If members are not made whole on capital plus preferred, carried interest is returned.</p></div>
+      <div class="diff reveal"><div class="n">05</div><h3>Institutional governance</h3><p>Delaware fund structure, reviewed annual financials, quarterly reporting, and K-1s — administered to the standard accredited investors expect.</p></div>
+      <div class="diff reveal"><div class="n">06</div><h3>Counsel &amp; structure</h3><p>Organized with Paul Hastings LLP as legal counsel, with a defined investment period and a disciplined five-year fund term.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TERMS ===== -->
+<section class="light" id="terms">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Summary of Terms</span>
+      <hr class="rule" />
+      <h2>Clear terms, plainly stated.</h2>
+      <p>The principal terms of the offering at a glance. Full terms are set out in the confidential Private Placement Memorandum and fund agreements, available to qualified investors on request.</p>
+    </div>
+    <div class="terms-wrap reveal" style="background:var(--navy);">
+      <div class="term"><div class="k">The Fund</div><div class="v">Verus Praedium Fund 1, LLC</div><div class="note">A Delaware limited liability company</div></div>
+      <div class="term"><div class="k">Offering Size</div><div class="v">$10,000,000</div><div class="note">Aggregate capital commitments</div></div>
+      <div class="term"><div class="k">Minimum Commitment</div><div class="v">$100,000</div><div class="note">Manager may accept lesser amounts</div></div>
+      <div class="term"><div class="k">Eligibility</div><div class="v">Accredited Investors</div><div class="note">Per the Securities Act of 1933</div></div>
+      <div class="term"><div class="k">Target IRR at Exit</div><div class="v">20% – 35%</div><div class="note">Projected; not guaranteed</div></div>
+      <div class="term"><div class="k">Target Current Return</div><div class="v">15% annually</div><div class="note">Via operating cash-flow distributions</div></div>
+      <div class="term"><div class="k">Preferred Return</div><div class="v">6% per annum</div><div class="note">Simple, on unreturned capital</div></div>
+      <div class="term"><div class="k">Investment Period</div><div class="v">Up to 3 Years</div><div class="note">From the initial closing</div></div>
+      <div class="term"><div class="k">Fund Term</div><div class="v">5 Years</div><div class="note">From final closing, extension permitted</div></div>
+      <div class="term"><div class="k">Reporting</div><div class="v">Quarterly + K-1</div><div class="note">Reviewed annual financials</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERSHIP ===== -->
+<section class="light" id="leadership" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Leadership</span>
+      <hr class="rule" />
+      <h2>Sponsors with capital, careers, and reputation in the deal.</h2>
+      <p>Verus Praedium Fund is sponsored by a partnership that collectively controls and principally owns the manager and investment manager.</p>
+    </div>
+    <div class="team-grid">
+      <div class="member reveal">
+        <div class="photo">CH</div>
+        <h3>Charles R. Holloway</h3>
+        <div class="role">Co-Founder &amp; Sponsor</div>
+        <p>Decades of real estate acquisition and operating experience across residential and commercial assets, leading deal origination and underwriting.</p>
+      </div>
+      <div class="member reveal">
+        <div class="photo">DB</div>
+        <h3>Daniel L. Brody</h3>
+        <div class="role">Co-Founder &amp; Sponsor</div>
+        <p>Operator-turned-investor focused on capital structure, investor relations, and disciplined below-market deal execution across the portfolio.</p>
+      </div>
+      <div class="member reveal">
+        <div class="photo">PW</div>
+        <h3>Phillip A. Warrick</h3>
+        <div class="role">Co-Founder &amp; Sponsor</div>
+        <p>Extensive background in asset management and property operations, overseeing stabilization, financing, and portfolio performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div class="cta-left reveal">
+        <span class="eyebrow">Request Access</span>
+        <hr class="rule" />
+        <h2>Review the full opportunity.</h2>
+        <p>Qualified investors may request the confidential Private Placement Memorandum, financial model, and access to the data room. We respond personally — and only to accredited investors.</p>
+        <div class="cta-contact"><span class="gold">✦</span> <a href="mailto:daniel@veruspraediumfund.com">daniel@veruspraediumfund.com</a></div>
+        <div class="cta-contact"><span class="gold">✦</span> By appointment · Strictly confidential</div>
+        <p style="font-size:13px;color:rgba(212,207,197,.6);margin-top:26px;max-width:420px;">This is not an offer to sell securities. Materials are furnished only to verified accredited investors pursuant to an exemption from registration.</p>
+      </div>
+      <!-- Formspree: replace YOUR_FORM_ID with the endpoint from your Formspree dashboard -->
+      <form class="reveal" id="vpf-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="_subject" value="New investor inquiry — Verus Praedium Fund" />
+        <div class="form-row">
+          <div class="field"><label>First Name</label><input type="text" name="First Name" required /></div>
+          <div class="field"><label>Last Name</label><input type="text" name="Last Name" required /></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" name="email" required /></div>
+        <div class="field"><label>Phone</label><input type="tel" name="Phone" /></div>
+        <div class="field">
+          <label>Accredited Investor Status</label>
+          <select name="Accredited Investor Status" required>
+            <option value="" disabled selected>Please select…</option>
+            <option>Yes — I am an accredited investor</option>
+            <option>I would like to verify my status</option>
+            <option>No — not at this time</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold">Request the Private Placement Memorandum</button>
+        <p class="form-fine">By submitting, you consent to be contacted regarding Verus Praedium Fund. Submission does not constitute an offer, solicitation, or commitment to invest.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M14 56 L50 26 L86 56" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M68 38 L68 26 L76 26 L76 45" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="20" y1="74" x2="80" y2="74" stroke="#C9A84C" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="wordmark">VERUS PRAEDIUM<small>FUND</small></span>
+        </a>
+        <div class="tag">For investors who demand real deals, not just projections.</div>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Fund</h4>
+          <a href="#thesis">The Opportunity</a>
+          <a href="#strategy">Strategy</a>
+          <a href="#terms">Summary of Terms</a>
+          <a href="#leadership">Leadership</a>
+        </div>
+        <div class="foot-col">
+          <h4>Investors</h4>
+          <a href="#contact">Request Access</a>
+          <a href="mailto:daniel@veruspraediumfund.com">Contact</a>
+          <a href="#contact">Investor Portal</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong style="color:rgba(245,240,232,.75);font-weight:500;">Important Disclosures.</strong> This website is for informational purposes only and does not constitute an offer to sell, or a solicitation of an offer to buy, any security or interest in Verus Praedium Fund 1, LLC (the "Fund"). Any such offer or solicitation will be made only to qualified, accredited investors pursuant to the Fund's confidential Private Placement Memorandum and definitive fund agreements, which should be reviewed in their entirety. Interests in the Fund have not been registered under the Securities Act of 1933, as amended, or any state securities laws, and are offered pursuant to an exemption from registration.</p>
+      <p>Target returns, including projected IRR, current return, and preferred return, are objectives only, are based on assumptions described in the Fund's offering materials, and are not guarantees of future performance. There can be no assurance that the Fund will achieve its objectives or avoid losses. Investment in the Fund involves a high degree of risk, including the possible loss of principal, and is illiquid. Past performance is not indicative of future results. Prospective investors should consult their own legal, tax, and financial advisors.</p>
+      <div class="copyright">
+        <span>© 2026 Verus Praedium Fund 1, LLC. All rights reserved.</span>
+        <span>Delaware, USA · Legal counsel: Paul Hastings LLP</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav background on scroll
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>40){nav.classList.add('scrolled');}else{nav.classList.remove('scrolled');}
+  });
+  // reveal on scroll
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%4,3)*0.08)+'s';
+    io.observe(el);
+  });
+
+  // Formspree AJAX submit — keeps the inline confirmation
+  var vpfForm=document.getElementById('vpf-form');
+  if(vpfForm){
+    vpfForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!vpfForm.checkValidity()){vpfForm.reportValidity();return;}
+      var btn=vpfForm.querySelector('button[type=submit]');
+      btn.textContent='Sending…';btn.disabled=true;
+      fetch(vpfForm.action,{method:'POST',body:new FormData(vpfForm),headers:{'Accept':'application/json'}})
+        .then(function(r){
+          if(r.ok){
+            vpfForm.innerHTML='<div style="text-align:center;padding:40px 0;"><div style="font-family:var(--serif);font-size:26px;color:var(--gold);margin-bottom:12px;">Thank you.</div><p style="color:rgba(245,240,232,.75);font-weight:300;">Your request has been received. A member of the partnership will be in touch directly.</p></div>';
+          }else{
+            btn.textContent='Request the Private Placement Memorandum';btn.disabled=false;
+            alert('Something went wrong. Please email daniel@veruspraediumfund.com directly.');
+          }
+        })
+        .catch(function(){
+          btn.textContent='Request the Private Placement Memorandum';btn.disabled=false;
+          alert('Something went wrong. Please email daniel@veruspraediumfund.com directly.');
+        });
+    });
+  }
+</script>
+</body>
+</html>
